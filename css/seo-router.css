@@ -751,3 +751,95 @@ html.seo-route-open #boot-shell {
     transition: none;
   }
 }
+
+/* Rotate Your Device sign — strictly inside .welcome on mobile & tablet portrait */
+.ws-rotate-sign {
+  display: none;
+}
+
+@media (pointer: coarse) and (orientation: portrait),
+       (hover: none) and (orientation: portrait),
+       (max-width: 1024px) and (orientation: portrait) {
+  html:not(.seo-route-open) body:not(.gp-active) .welcome .ws-rotate-sign {
+    position: absolute;
+    left: 50%;
+    bottom: max(116px, 16vh);
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    max-width: min(332px, calc(100vw - 32px));
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: rgba(10, 16, 28, 0.84);
+    border: 1px solid rgba(120, 178, 255, 0.42);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 112, 209, 0.22);
+    color: #f3f7ff;
+    font-family: LockerSST, "Segoe UI", system-ui, -apple-system, sans-serif;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .ws-rotate-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(0, 112, 209, 0.22);
+    border: 1px solid rgba(120, 178, 255, 0.32);
+    color: #8cc4ff;
+  }
+
+  .ws-rotate-icon svg {
+    width: 22px;
+    height: 22px;
+    transform-origin: center center;
+    animation: ws-rotate-tilt 2.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+
+  .ws-rotate-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .ws-rotate-text strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+  }
+
+  .ws-rotate-text span {
+    font-size: 12.5px;
+    color: rgba(226, 236, 252, 0.78);
+  }
+}
+
+@keyframes ws-rotate-tilt {
+  0%, 18% {
+    transform: rotate(0deg);
+  }
+  45%, 72% {
+    transform: rotate(-90deg);
+  }
+  92%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-rotate-icon svg {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}

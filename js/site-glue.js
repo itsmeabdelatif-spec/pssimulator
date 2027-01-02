@@ -24,4 +24,39 @@
     e.stopImmediatePropagation();
     if (keys[e.key]) { e.preventDefault(); window.metroGate.handle(keys[e.key]); }
   }, true);
+
+  // Mobile/tablet portrait-only "Rotate your device" sign on the Welcome user picker screen.
+  function ensureRotateSign() {
+    const welcome = document.querySelector('#views .welcome, #app .welcome, .welcome');
+    if (!welcome || welcome.querySelector('.ws-rotate-sign')) return;
+    const sign = document.createElement('div');
+    sign.className = 'ws-rotate-sign';
+    sign.setAttribute('role', 'note');
+    sign.setAttribute('aria-label', 'Rotate your device to landscape');
+    sign.innerHTML =
+      '<div class="ws-rotate-icon" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/>' +
+          '<line x1="11" y1="18.5" x2="13" y2="18.5"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="ws-rotate-text">' +
+        '<strong>Rotate your device</strong>' +
+        '<span>Turn sideways for the full launcher view</span>' +
+      '</div>';
+    welcome.appendChild(sign);
+  }
+
+  function watchWelcomeScreen() {
+    if (!document.body) return;
+    ensureRotateSign();
+    const observer = new MutationObserver(() => ensureRotateSign());
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    addEventListener('DOMContentLoaded', watchWelcomeScreen, { once: true });
+  } else {
+    watchWelcomeScreen();
+  }
 })();
